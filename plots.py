@@ -25,37 +25,6 @@ BAR_FORMAT = {
     "3": {"hatch": "||", "facecolor": "white", "edgecolor": "black"},
 }
 
-
-
-# LINE_FORMAT_AEON = {
-#     "50%-OPT":  {"color": "navy" ,    "linewidth": 1.5, "linestyle": ":", "marker": "v", "markersize": 7},
-#     "95%-OPT":  {"color": "navy" ,    "linewidth": 1.5, "linestyle": ":", "marker": "^", "markersize": 7},
-#     "50%-ORIG": {"color": "darkred" , "linewidth": 1.5, "linestyle": ":", "marker": "+", "markersize": 10},
-#     "95%-ORIG": {"color": "darkred" , "linewidth": 1.5, "linestyle": ":", "marker": "x", "markersize": 10},
-
-#     # https://matplotlib.org/3.1.0/gallery/lines_bars_and_markers/linestyles.html
-#     # looselyDotted = (0, (1, 10))
-#     # looselyDashed = (0, (3, 10, 1, 10))
-#     # dashDotted = (0, (3, 5, 1, 5))
-#     # dashDotDotted = (0, (3, 5, 1, 5, 1, 5))
-#     "1d-1kB":   {"color": "tab:gray", "linewidth": 1,   "linestyle": "solid",   "marker": ",", "markersize": 3},
-#     "1d-1MB":   {"color": "navy",     "linewidth": 1.5, "linestyle": "dashed",  "marker": ",", "markersize": 6},
-#     "2d-1MB":   {"color": "darkred",  "linewidth": 1.5, "linestyle": "dotted",  "marker": ",", "markersize": 6},
-#     "4d-1MB":   {"color": "green",    "linewidth": 1.5, "linestyle": "dashdot", "marker": ",", "markersize": 9},
-
-#     "Res-Col rule": {"color": "red",   "linestyle": "solid", "marker": ","},
-#     "Default rule": {"color": "green", "linestyle": "dotted", "marker": ","},
-#     "No rule":      {"color": "tab:gray", "linestyle": "dashed", "marker": ","},
-
-#     "180 s":        {"color": "royalblue", "linestyle": "dashed", "marker": ","},
-#     "#clients":     {"color": "tab:gray",  "linestyle": "dashdot",  "marker": ","},
-
-#     "AEON":                     {"color": "dodgerblue", "linestyle": "solid",   "marker": "+"},
-#     "Orleans":                  {"color": "tab:red",    "linestyle": "dashed",  "marker": "x"},
-#     "Mizan with elasticity":    {"color": "green",      "linestyle": "dashdot", "marker": "v"},
-#     "Mizan without elasticity": {"color": "limegreen",  "linestyle": "dotted",  "marker": "^"},
-# }
-
 LINE_FORMAT = {
     "Carbon": {"marker": "+", "linestyle": "solid", "color": "tab:green"},
     "Algorand": {"marker": "s", "linestyle": "dashed", "color": "tab:blue"},
@@ -141,37 +110,26 @@ def _oldPlotLatencyThroughput(fileList, labelList):
     ax.set_xlabel("Throughput [tx/s]")
     ax.set_ylabel("Latency [s]")
 
-    # ax.set_xscale('log')
-    # ax.set_yscale('log')
-
     ax.set_ylim(0)
     ax.set_xlim(1)
-    # ax.set_yticks([0, 25, 50, 75, 100])
 
     # print(csv["tx avg"].array)
 
-
     ### Throughput: 100,000 -> 100k
     ax.set_xticks([200*1000, 400*1000, 600*1000, 800*1000, 1000*1000])
+    ax.xaxis.set_minor_locator(ticker.MultipleLocator(100*1000))
     ax.set_xticklabels(["200k", "400k", "600k", "800k", "1M"])
-    
-
-
-    # ax.xaxis.set_major_formatter(lambda x, pos: round(x/(1000)))
-    # ax.xaxis.set_major_locator(ticker.MultipleLocator(200*1000))
-    # ax.xaxis.set_major_formatter(ticker.FuncFormatter(lambda x, pos: "%.0fk" % (x/1000)))
-    # ax.xaxis.set_minor_formatter(ticker.FuncFormatter(lambda x, pos: "%.0fk" % (x/1000)))
 
     ### Latency ms -> s
     ax.yaxis.set_major_formatter(ticker.FuncFormatter(lambda x, pos: "%.0f" % (x/1000)))
-
-    # ax.xaxis.set_major_locator(ticker.LogLocator(base=10, numticks=10))
-    # ax.xaxis.set_minor_locator(ticker.LogLocator(base=10, numticks=10)) #, subs=[x/10 for x in range(1,10)]))
-
-    ax.xaxis.set_minor_locator(ticker.MultipleLocator(100*1000))
-
     ax.yaxis.set_major_locator(ticker.MultipleLocator(10*1000))
     ax.yaxis.set_minor_locator(ticker.MultipleLocator(5*1000))
+
+    ### Log attempt
+    # ax.set_xscale('log')
+    # ax.set_yscale('log')
+    # ax.xaxis.set_major_locator(ticker.LogLocator(base=10, numticks=10))
+    # ax.xaxis.set_minor_locator(ticker.LogLocator(base=10, numticks=10)) #, subs=[x/10 for x in range(1,10)]))
     
     ax.legend(**utils.FORMAT_LEGEND, ncol=3, columnspacing=1)
 
@@ -438,7 +396,7 @@ if __name__ == "__main__":
     # latencyThroughputFiles = [ "data/carbon_replicas.csv", "data/carbon_replicas_no_bls.csv", "data/carbon_replicas_no_bucket_no_bls.csv" , "data/carbon_replicas_colocated_brokers.csv"]
     # plotThroughputScalability(latencyThroughputFiles, labels)
 
-    ### FC23: Throughput when varying number of validators
+    ### FC23 and after: Throughput when varying number of validators
     labels = [ "All", "No-Agg", "No-Buckets"]
     latencyThroughputFiles = [ "data/carbon_replicas.csv", "data/carbon_replicas_no_bls.csv", "data/carbon_replicas_no_bucket_no_bls.csv"]
     plotThroughputScalability(latencyThroughputFiles, labels)
