@@ -1,0 +1,13 @@
+Reading file: bench-32-COLOCATED-32-0.txt
+- List of read throughput, one item per replica
+[372341 375602 369367 369523 371398]
+- Stats over that list
+avg: 371646.2
+std: 2275.7607431362376
+min: 369367
+01th: 369373.24
+25th: 369523.0
+50th: 371398.0
+75th: 372341.0
+99th: 375471.56
+max: 375602

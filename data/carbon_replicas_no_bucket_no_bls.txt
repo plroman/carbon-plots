@@ -1,0 +1,17 @@
+-----------------------------------------
+ RESULTS:
+-----------------------------------------
+ Mare (no Zebra stripes)
+
+ Variable value: X=16
+ Number of replicas: 16
+ TPS: 92102 +/- 0 tx/s
+
+ Variable value: X=32
+ Number of replicas: 32
+ TPS: 73979 +/- 0 tx/s
+
+Variable value: X=64
+ Number of replicas: 64
+ TPS: 46575 +/- 0 tx/s
+-----------------------------------------

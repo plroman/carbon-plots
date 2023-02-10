@@ -1,0 +1,305 @@
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + RESULTS:
+ OPS (full duration): 213,965 Op/s
+ OPS (peak perceived): 224,492 Op/s
+ Op end-to-end latency:
+     - Mean   -  15,079 ms
+     - Stdev  -  3,715 ms
+ - percentiles:
+     - 0th    -  6,182 ms
+     - 1st    -  8,716 ms
+     - 5th    -  9,916 ms
+     - 25th   -  12,086 ms
+     - 50th   -  14,522 ms
+     - 75th   -  17,620 ms
+     - 95th   -  21,922 ms
+     - 99th   -  24,648 ms
+     - 100th  -  30,133 ms
+
+ Dstat metrics:
+  CPU | mean: 88% | min: 84% | max: 89%
+  Net recv | mean: 32,899,072B | min: 26,214,400B | max: 39,845,888B
+  Net send | mean: 35,258,368B | min: 32,505,856B | max: 39,845,888B
+
+ Mean brokerage batch size: 97.0 %
+ Mean reduction percentage: 100.0 %
+
+ Total prepare batch latency: 804 ms
+ - batch correctness validate latency: 60 ms
+   - batch single signature validate latency: 19 ms
+   - batch multi signature validate latency: 13 ms
+ - batch witness validate latency: 2 ms
+ - batch apply latency: 15 ms
+ Total prepare commit latency: 8 ms
+ Total commit batch latency: 755 ms
+ - batch correctness validate latency: 24 ms
+ - batch apply latency: 127 ms
+
+ Signup TPS: 6,782 Signup/s
+
+ + CONFIG:
+ Number of replicas: 16
+ Number of brokers: 16
+ Number of clients: 16
+ Input rate cap: 270000
+ Signup execution time: 354 s
+ Prepare execution time: 146.8 s
+
+ Size of a prepare batch: 50000 
+ Percentage of single signatures: 0 %
+ Brokerage timeout: 1000 ms
+ Reduction timeout: 5000 ms
+
+ Size of a signup batch: 5000 
+ Number of prepare batches: 40 
+ Total number of OPS: 31412000 
+ Number of parallel client streams: 25 
+
+-----------------------------------------
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + RESULTS:
+ OPS (full duration): 220,954 Op/s
+ OPS (peak perceived): 232,909 Op/s
+ Op end-to-end latency:
+     - Mean   -  15,488 ms
+     - Stdev  -  3,597 ms
+ - percentiles:
+     - 0th    -  6,579 ms
+     - 1st    -  9,578 ms
+     - 5th    -  10,439 ms
+     - 25th   -  12,607 ms
+     - 50th   -  15,176 ms
+     - 75th   -  17,675 ms
+     - 95th   -  22,189 ms
+     - 99th   -  24,460 ms
+     - 100th  -  28,127 ms
+
+ Dstat metrics:
+  CPU | mean: 88% | min: 84% | max: 89%
+  Net recv | mean: 34,734,080B | min: 26,738,688B | max: 41,418,752B
+  Net send | mean: 36,241,408B | min: 31,981,568B | max: 38,797,312B
+
+ Mean brokerage batch size: 96.8 %
+ Mean reduction percentage: 100.0 %
+
+ Total prepare batch latency: 1,019 ms
+ - batch correctness validate latency: 61 ms
+   - batch single signature validate latency: 19 ms
+   - batch multi signature validate latency: 14 ms
+ - batch witness validate latency: 2 ms
+ - batch apply latency: 15 ms
+ Total prepare commit latency: 8 ms
+ Total commit batch latency: 792 ms
+ - batch correctness validate latency: 24 ms
+ - batch apply latency: 126 ms
+
+ Signup TPS: 7,722 Signup/s
+
+ + CONFIG:
+ Number of replicas: 16
+ Number of brokers: 16
+ Number of clients: 16
+ Input rate cap: 270000
+ Signup execution time: 311 s
+ Prepare execution time: 144.6 s
+
+ Size of a prepare batch: 50000 
+ Percentage of single signatures: 0 %
+ Brokerage timeout: 1000 ms
+ Reduction timeout: 5000 ms
+
+ Size of a signup batch: 5000 
+ Number of prepare batches: 40 
+ Total number of OPS: 31950000 
+ Number of parallel client streams: 25 
+
+-----------------------------------------
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + RESULTS:
+ OPS (full duration): 219,553 Op/s
+ OPS (peak perceived): 231,436 Op/s
+ Op end-to-end latency:
+     - Mean   -  15,080 ms
+     - Stdev  -  3,551 ms
+ - percentiles:
+     - 0th    -  6,809 ms
+     - 1st    -  8,768 ms
+     - 5th    -  10,031 ms
+     - 25th   -  12,217 ms
+     - 50th   -  14,694 ms
+     - 75th   -  17,515 ms
+     - 95th   -  21,303 ms
+     - 99th   -  24,001 ms
+     - 100th  -  27,083 ms
+
+ Dstat metrics:
+  CPU | mean: 88% | min: 86% | max: 89%
+  Net recv | mean: 35,913,728B | min: 29,360,128B | max: 45,088,768B
+  Net send | mean: 36,470,784B | min: 32,505,856B | max: 40,370,176B
+
+ Mean brokerage batch size: 96.4 %
+ Mean reduction percentage: 100.0 %
+
+ Total prepare batch latency: 1,017 ms
+ - batch correctness validate latency: 60 ms
+   - batch single signature validate latency: 19 ms
+   - batch multi signature validate latency: 14 ms
+ - batch witness validate latency: 2 ms
+ - batch apply latency: 15 ms
+ Total prepare commit latency: 7 ms
+ Total commit batch latency: 790 ms
+ - batch correctness validate latency: 24 ms
+ - batch apply latency: 127 ms
+
+ Signup TPS: 6,586 Signup/s
+
+ + CONFIG:
+ Number of replicas: 16
+ Number of brokers: 16
+ Number of clients: 16
+ Input rate cap: 270000
+ Signup execution time: 364 s
+ Prepare execution time: 144.4 s
+
+ Size of a prepare batch: 50000 
+ Percentage of single signatures: 0 %
+ Brokerage timeout: 1000 ms
+ Reduction timeout: 5000 ms
+
+ Size of a signup batch: 5000 
+ Number of prepare batches: 40 
+ Total number of OPS: 31712000 
+ Number of parallel client streams: 25 
+
+-----------------------------------------
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + RESULTS:
+ OPS (full duration): 220,884 Op/s
+ OPS (peak perceived): 231,189 Op/s
+ Op end-to-end latency:
+     - Mean   -  14,569 ms
+     - Stdev  -  3,587 ms
+ - percentiles:
+     - 0th    -  4,398 ms
+     - 1st    -  8,174 ms
+     - 5th    -  9,464 ms
+     - 25th   -  11,651 ms
+     - 50th   -  14,273 ms
+     - 75th   -  17,034 ms
+     - 95th   -  20,841 ms
+     - 99th   -  23,415 ms
+     - 100th  -  27,365 ms
+
+ Dstat metrics:
+  CPU | mean: 88% | min: 82% | max: 89%
+  Net recv | mean: 35,454,976B | min: 29,884,416B | max: 43,515,904B
+  Net send | mean: 35,586,048B | min: 33,030,144B | max: 37,748,736B
+
+ Mean brokerage batch size: 97.1 %
+ Mean reduction percentage: 100.0 %
+
+ Total prepare batch latency: 830 ms
+ - batch correctness validate latency: 60 ms
+   - batch single signature validate latency: 19 ms
+   - batch multi signature validate latency: 13 ms
+ - batch witness validate latency: 2 ms
+ - batch apply latency: 14 ms
+ Total prepare commit latency: 7 ms
+ Total commit batch latency: 710 ms
+ - batch correctness validate latency: 23 ms
+ - batch apply latency: 124 ms
+
+ Signup TPS: 6,005 Signup/s
+
+ + CONFIG:
+ Number of replicas: 16
+ Number of brokers: 16
+ Number of clients: 16
+ Input rate cap: 270000
+ Signup execution time: 400 s
+ Prepare execution time: 144.4 s
+
+ Size of a prepare batch: 50000 
+ Percentage of single signatures: 0 %
+ Brokerage timeout: 1000 ms
+ Reduction timeout: 5000 ms
+
+ Size of a signup batch: 5000 
+ Number of prepare batches: 40 
+ Total number of OPS: 31906000 
+ Number of parallel client streams: 25 
+
+-----------------------------------------
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + RESULTS:
+ OPS (full duration): 218,304 Op/s
+ OPS (peak perceived): 227,429 Op/s
+ Op end-to-end latency:
+     - Mean   -  14,758 ms
+     - Stdev  -  3,727 ms
+ - percentiles:
+     - 0th    -  5,664 ms
+     - 1st    -  7,637 ms
+     - 5th    -  9,149 ms
+     - 25th   -  11,931 ms
+     - 50th   -  14,482 ms
+     - 75th   -  17,206 ms
+     - 95th   -  21,296 ms
+     - 99th   -  24,516 ms
+     - 100th  -  29,325 ms
+
+ Dstat metrics:
+  CPU | mean: 88% | min: 86% | max: 89%
+  Net recv | mean: 35,389,440B | min: 29,360,128B | max: 42,991,616B
+  Net send | mean: 36,110,336B | min: 32,505,856B | max: 40,894,464B
+
+ Mean brokerage batch size: 98.0 %
+ Mean reduction percentage: 100.0 %
+
+ Total prepare batch latency: 965 ms
+ - batch correctness validate latency: 60 ms
+   - batch single signature validate latency: 19 ms
+   - batch multi signature validate latency: 14 ms
+ - batch witness validate latency: 2 ms
+ - batch apply latency: 15 ms
+ Total prepare commit latency: 8 ms
+ Total commit batch latency: 719 ms
+ - batch correctness validate latency: 24 ms
+ - batch apply latency: 128 ms
+
+ Signup TPS: 6,919 Signup/s
+
+ + CONFIG:
+ Number of replicas: 16
+ Number of brokers: 16
+ Number of clients: 16
+ Input rate cap: 270000
+ Signup execution time: 347 s
+ Prepare execution time: 145.3 s
+
+ Size of a prepare batch: 50000 
+ Percentage of single signatures: 0 %
+ Brokerage timeout: 1000 ms
+ Reduction timeout: 5000 ms
+
+ Size of a signup batch: 5000 
+ Number of prepare batches: 40 
+ Total number of OPS: 31718000 
+ Number of parallel client streams: 25 
+
+-----------------------------------------

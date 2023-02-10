@@ -1,0 +1,13 @@
+-----------------------------------------
+ RESULTS:
+-----------------------------------------
+ Committee size: 64 nodes
+ Input rate: any tx/s
+ Transaction size: 100 B
+ Faults: 0 nodes
+ Max latency: any ms
+
+ Variable value: X=7759
+ TPS: 7759 +/- 0 tx/s
+ Latency: 19476 +/- 0 ms
+-----------------------------------------

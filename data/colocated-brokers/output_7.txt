@@ -1,0 +1,13 @@
+Reading file: data/colocated-brokers/bench-7-COLOCATED-7-0.txt
+- List of read throughput, one item per replica
+[108729 109613 108879 110071 108049]
+- Stats over that list
+avg: 109068.2
+std: 705.9797164225046
+min: 108049
+01th: 108076.2
+25th: 108729.0
+50th: 108879.0
+75th: 109613.0
+99th: 110052.68
+max: 110071
