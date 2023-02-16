@@ -1,4 +1,4 @@
 index,scheme,Agg sigs,Agg pub keys,Verif,Apply
-3,BLS w/ broker agg,0,5861,1065,27000
-2,BLS,3948,5861,1065,27000
+3,BLS12-381 w/ broker,0,5861,1065,27000
+2,BLS12-381,3948,5861,1065,27000
 1,Ed25519,0,0,97000,27000

@@ -367,7 +367,7 @@ def plotProcessingTimes(file):
     #     **utils.FORMAT_LEGEND, ncol=4, loc='center', bbox_to_anchor=(0.365, 1.4),)
 
     ax.legend(#handles=[bars[3], bars[2], bars[1], bars[0]],
-        **utils.FORMAT_LEGEND, ncol=2, loc='center', bbox_to_anchor=(0.3, 1.6))
+        **utils.FORMAT_LEGEND, ncol=2, loc='center', bbox_to_anchor=(0.28, 1.6))
 
 
     utils.saveFig("processing-times.pdf")
@@ -401,6 +401,6 @@ if __name__ == "__main__":
     latencyThroughputFiles = [ "data/carbon_replicas.csv", "data/carbon_replicas_no_bls.csv", "data/carbon_replicas_no_bucket_no_bls.csv"]
     plotThroughputScalability(latencyThroughputFiles, labels)
 
-    ### Processing time barplot for introduction
+    ### Batch processing time barplot
     processingTimesFile = "data/carbon_processing_times.csv"
     plotProcessingTimes(processingTimesFile)
