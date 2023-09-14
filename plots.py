@@ -386,21 +386,21 @@ if __name__ == "__main__":
     ### Latency throughput plot
     labelsA = [ "Algorand", "Quorum"]
     labelsB = [ "Carbon" ] #, "HotStuff" ]
-    latencyThroughputFilesA = [ "data/algorand.csv", "data/quorum.csv" ] #, "data/hotstuff.csv"]
-    latencyThroughputFilesB = [ "data/carbon_2105_1run.csv" ] #, "data/hotstuff.csv"]
-    # latencyThroughputFiles = [ "data/carbon_2105_1run.csv" , "data/algorand.csv", "data/quorum.csv"]
+    latencyThroughputFilesA = [ utils.DIR_STATS + "/algorand.csv", utils.DIR_STATS + "/quorum.csv" ] #, "data/hotstuff.csv"]
+    latencyThroughputFilesB = [ utils.DIR_STATS + "/carbon_2105_1run.csv" ] #, utils.DIR_STATS + "/hotstuff.csv"]
+    # latencyThroughputFiles = [ utils.DIR_STATS + "/carbon_2105_1run.csv" , utils.DIR_STATS + "/algorand.csv", utils.DIR_STATS + "/quorum.csv"]
     plotLatencyThroughput(latencyThroughputFilesA, latencyThroughputFilesB, labelsA, labelsB)
 
     ### NSDI23: Throughput when varying number of validators + collocated curve
     # labels = [ "All", "No-Agg", "No-Buckets" , "Collocated"]
-    # latencyThroughputFiles = [ "data/carbon_replicas.csv", "data/carbon_replicas_no_bls.csv", "data/carbon_replicas_no_bucket_no_bls.csv" , "data/carbon_replicas_colocated_brokers.csv"]
+    # latencyThroughputFiles = [ utils.DIR_STATS + "/carbon_replicas.csv", utils.DIR_STATS + "/carbon_replicas_no_bls.csv", utils.DIR_STATS + "/carbon_replicas_no_bucket_no_bls.csv" , utils.DIR_STATS + "/carbon_replicas_colocated_brokers.csv"]
     # plotThroughputScalability(latencyThroughputFiles, labels)
 
     ### FC23 and after: Throughput when varying number of validators
     labels = [ "All", "No-Agg", "No-Buckets"]
-    latencyThroughputFiles = [ "data/carbon_replicas.csv", "data/carbon_replicas_no_bls.csv", "data/carbon_replicas_no_bucket_no_bls.csv"]
+    latencyThroughputFiles = [ utils.DIR_STATS + "/carbon_replicas.csv", utils.DIR_STATS + "/carbon_replicas_no_bls.csv", utils.DIR_STATS + "/carbon_replicas_no_bucket_no_bls.csv"]
     plotThroughputScalability(latencyThroughputFiles, labels)
 
     ### Batch processing time barplot
-    processingTimesFile = "data/carbon_processing_times.csv"
+    processingTimesFile = utils.DIR_STATS + "/carbon_processing_times.csv"
     plotProcessingTimes(processingTimesFile)
