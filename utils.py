@@ -17,8 +17,9 @@ DIR_STATS = "stats"
 
 FORMAT_LEGEND = dict(framealpha=1, handletextpad=0.5, edgecolor="black")
 
-FIG_SIZE_ONE_COL       = dict(figsize=(5.5,1.5))
-FIG_SIZE_ONE_COL_SMALL = dict(figsize=(4.55,0.7))
+FIG_SIZE_ONE_COL       = dict(figsize=(5, 1.5))
+FIG_SIZE_ONE_COL_TALL  = dict(figsize=(5, 1.7))
+FIG_SIZE_ONE_COL_SMALL = dict(figsize=(4.55, 0.7))
 # FIG_SIZE_NO_YLABEL = dict(figsize=(2.0,2))
 # FIG_SIZE_DOUBLE    = dict(figsize=(4.8,2))
 

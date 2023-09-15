@@ -29,6 +29,7 @@ LINE_FORMAT = {
     "Carbon": {"marker": "+", "linestyle": "solid", "color": "tab:green"},
     "Algorand": {"marker": "s", "linestyle": "dashed", "color": "tab:blue"},
     "Quorum": {"marker": "o", "linestyle": "dotted", "color": "red"},
+    "FastPay": {"marker": "x", "linestyle": "dashdot", "color": "tab:orange"},
     #
     #0 = Carbon
     "No-Agg": {"marker": "^", "linestyle": "dashdot", "color": "orange"},
@@ -50,110 +51,114 @@ LINE_FORMAT["All"] = LINE_FORMAT["Carbon"]
 ##########
 
 
-def _dummyfab():
-    plt.figure()
-    markers = cycle(['o', 'v', 's', 'p', 'D', 'P'])
-    self.results.sort(key=self._natural_keys, reverse=(type == 'tps'))
-    for result in self.results:
-        y_values, y_err = y_axis(result)
-        x_values = self._variable(result)
-        if len(y_values) != len(y_err) or len(y_err) != len(x_values):
-            raise PlotError('Unequal number of x, y, and y_err values')
-        plt.errorbar(
-            x_values, y_values, yerr=y_err, label=z_axis(result),
-            linestyle='dotted', marker=next(markers), capsize=3
-        )
+# def _dummyfab():
+#     plt.figure()
+#     markers = cycle(['o', 'v', 's', 'p', 'D', 'P'])
+#     self.results.sort(key=self._natural_keys, reverse=(type == 'tps'))
+#     for result in self.results:
+#         y_values, y_err = y_axis(result)
+#         x_values = self._variable(result)
+#         if len(y_values) != len(y_err) or len(y_err) != len(x_values):
+#             raise PlotError('Unequal number of x, y, and y_err values')
+#         plt.errorbar(
+#             x_values, y_values, yerr=y_err, label=z_axis(result),
+#             linestyle='dotted', marker=next(markers), capsize=3
+#         )
 
-    plt.xscale('log')
-    x = [10, 100, 1000, 10000, 100000, 1000000, 10000000]
-    plt.legend(loc='lower center', bbox_to_anchor=(0.5, 1), ncol=2)
+#     plt.xscale('log')
+#     x = [10, 100, 1000, 10000, 100000, 1000000, 10000000]
+#     plt.legend(loc='lower center', bbox_to_anchor=(0.5, 1), ncol=2)
 
-    plt.xlim(xmin=1)
-    plt.ylim(bottom=0)
-    plt.xlabel(x_label)
-    plt.ylabel(y_label[0])
-    plt.xticks(x)
-    plt.grid()
-    ax = plt.gca()
+#     plt.xlim(xmin=1)
+#     plt.ylim(bottom=0)
+#     plt.xlabel(x_label)
+#     plt.ylabel(y_label[0])
+#     plt.xticks(x)
+#     plt.grid()
+#     ax = plt.gca()
 
-    # ax.xaxis.set_major_formatter(StrMethodFormatter('{x:,.0f}'))
-    ax.yaxis.set_major_formatter(StrMethodFormatter('{x:,.0f}'))
-    for x in ['pdf', 'png']:
-        plt.savefig(PathMaker.plot_file(type, x), bbox_inches='tight')
-
-
+#     # ax.xaxis.set_major_formatter(StrMethodFormatter('{x:,.0f}'))
+#     ax.yaxis.set_major_formatter(StrMethodFormatter('{x:,.0f}'))
+#     for x in ['pdf', 'png']:
+#         plt.savefig(PathMaker.plot_file(type, x), bbox_inches='tight')
 
 
 
-def _oldPlotLatencyThroughput(fileList, labelList):
-    fig, ax = plt.subplots(1, 1, **utils.FIG_SIZE_ONE_COL)
-    utils.commonFigFormat(ax)
 
-    # for file in fileList:
-    for i, file in enumerate(fileList):
-        csv = pd.read_csv(file, index_col=0)
 
-        x = csv["tx avg"]
-        y = csv["lat avg"]
-        yerr = csv["lat std"]
-        ax.errorbar(x, y,
-            # yerr=[yerrmin, yerrmax],
-            yerr=yerr,
-            label=labelList[i],
-            # errorevery=markPeriod,
-            # markevery=markPeriod,
-            # rasterized=True,
-            markerfacecolor="none",
-            **LINE_FORMAT[i]
-            )
+# def _oldPlotLatencyThroughput(fileList, labelList):
+#     fig, ax = plt.subplots(1, 1, **utils.FIG_SIZE_ONE_COL)
+#     utils.commonFigFormat(ax)
 
-    ax.set_xlabel("Throughput [tx/s]")
-    ax.set_ylabel("Latency [s]")
+#     # for file in fileList:
+#     for i, file in enumerate(fileList):
+#         csv = pd.read_csv(file, index_col=0)
 
-    ax.set_ylim(0)
-    ax.set_xlim(1)
+#         x = csv["tx avg"]
+#         y = csv["lat avg"]
+#         yerr = csv["lat std"]
+#         ax.errorbar(x, y,
+#             # yerr=[yerrmin, yerrmax],
+#             yerr=yerr,
+#             label=labelList[i],
+#             # errorevery=markPeriod,
+#             # markevery=markPeriod,
+#             # rasterized=True,
+#             markerfacecolor="none",
+#             **LINE_FORMAT[i]
+#             )
 
-    # print(csv["tx avg"].array)
+#     ax.set_xlabel("Throughput [tx/s]")
+#     ax.set_ylabel("Latency [s]")
 
-    ### Throughput: 100,000 -> 100k
-    ax.set_xticks([200*1000, 400*1000, 600*1000, 800*1000, 1000*1000])
-    ax.xaxis.set_minor_locator(ticker.MultipleLocator(100*1000))
-    ax.set_xticklabels(["200k", "400k", "600k", "800k", "1M"])
+#     ax.set_ylim(0)
+#     ax.set_xlim(1)
 
-    ### Latency ms -> s
-    ax.yaxis.set_major_formatter(ticker.FuncFormatter(lambda x, pos: "%.0f" % (x/1000)))
-    ax.yaxis.set_major_locator(ticker.MultipleLocator(10*1000))
-    ax.yaxis.set_minor_locator(ticker.MultipleLocator(5*1000))
+#     # print(csv["tx avg"].array)
 
-    ### Log attempt
-    # ax.set_xscale('log')
-    # ax.set_yscale('log')
-    # ax.xaxis.set_major_locator(ticker.LogLocator(base=10, numticks=10))
-    # ax.xaxis.set_minor_locator(ticker.LogLocator(base=10, numticks=10)) #, subs=[x/10 for x in range(1,10)]))
+#     ### Throughput: 100,000 -> 100k
+#     ax.set_xticks([200*1000, 400*1000, 600*1000, 800*1000, 1000*1000])
+#     ax.xaxis.set_minor_locator(ticker.MultipleLocator(100*1000))
+#     ax.set_xticklabels(["200k", "400k", "600k", "800k", "1M"])
+
+#     ### Latency ms -> s
+#     ax.yaxis.set_major_formatter(ticker.FuncFormatter(lambda x, pos: "%.0f" % (x/1000)))
+#     ax.yaxis.set_major_locator(ticker.MultipleLocator(10*1000))
+#     ax.yaxis.set_minor_locator(ticker.MultipleLocator(5*1000))
+
+#     ### Log attempt
+#     # ax.set_xscale('log')
+#     # ax.set_yscale('log')
+#     # ax.xaxis.set_major_locator(ticker.LogLocator(base=10, numticks=10))
+#     # ax.xaxis.set_minor_locator(ticker.LogLocator(base=10, numticks=10)) #, subs=[x/10 for x in range(1,10)]))
     
-    ax.legend(**utils.FORMAT_LEGEND, ncol=3, columnspacing=1)
+#     ax.legend(**utils.FORMAT_LEGEND, ncol=3, columnspacing=1)
 
-    utils.saveFig("latency_throughput.pdf")
-
-
+#     utils.saveFig("latency_throughput.pdf")
 
 
 
-def plotLatencyThroughput(fileListA, fileListB, labelListA, labelListB):
-    fig, ax = plt.subplots(1, 2, **utils.FIG_SIZE_ONE_COL, sharey=True, squeeze=True)
+
+
+def plotLatencyThroughput(fileListA, fileListB, fileListC, labelListA, labelListB, labelListC):
+    fig, ax = plt.subplots(1, 3, **utils.FIG_SIZE_ONE_COL, sharey=True, squeeze=True)
     nbRows, nbCols = len(ax), len(ax)
 
     utils.commonFigFormat(ax[0])
     utils.commonFigFormat(ax[1])
+    utils.commonFigFormat(ax[2])
 
     # Remove left border on right part
     ax[1].spines['left'].set_visible(False)
+    ax[2].spines['left'].set_visible(False)
 
     # Add break clips on bottom axis
     utils.addBreakClipsX(ax[0], ax[1])
+    utils.addBreakClipsX(ax[1], ax[2])
 
     # Populate left plot
     for i, file in enumerate(fileListA):
+        print(file)
         csv = pd.read_csv(file, index_col=0)
 
         x = csv["tx avg"]
@@ -170,7 +175,7 @@ def plotLatencyThroughput(fileListA, fileListB, labelListA, labelListB):
             **LINE_FORMAT[labelListA[i]]
             )
 
-    # Populate right plot
+    # Populate middle plot
     for i, file in enumerate(fileListB):
         csv = pd.read_csv(file, index_col=0)
 
@@ -188,23 +193,49 @@ def plotLatencyThroughput(fileListA, fileListB, labelListA, labelListB):
             **LINE_FORMAT[labelListB[i]]
             )
 
+    # Populate right plot
+    for i, file in enumerate(fileListC):
+        csv = pd.read_csv(file, index_col=0)
+
+        x = csv["tx avg"]
+        y = csv["lat avg"]
+        yerr = csv["lat std"]
+        ax[2].errorbar(x, y,
+            # yerr=[yerrmin, yerrmax],
+            yerr=yerr,
+            label=labelListC[i],
+            # errorevery=markPeriod,
+            # markevery=markPeriod,
+            # rasterized=True,
+            markerfacecolor="none",
+            **LINE_FORMAT[labelListC[i]]
+            )
+
     ax[0].set_xlabel("Throughput [tx/s]")
     ax[1].set_xlabel("")
+    ax[2].set_xlabel("")
     ax[0].set_ylabel("Latency [s]")
+    ax[1].set_ylabel("")
+    ax[2].set_ylabel("")
 
-    ax[0].set_xlim(0, 1000)
-    ax[1].set_xlim(1000, 1250*1000)
-    ax[0].set_ylim(0, 33*1000)
+    ax[0].set_xlim(400, 1100)
+    ax[1].set_xlim(2*1000, 6.5*1000)
+    ax[2].set_xlim(1000, 1250*1000)
+    # ax[0].set_ylim(0, 33*1000)
+    ax[0].set_ylim(0, 25*1000)
 
     # print(csv["tx avg"].array)
 
     ### X axis
-    ax[0].xaxis.set_major_locator(ticker.MultipleLocator(400))
-    ax[0].xaxis.set_minor_locator(ticker.MultipleLocator(200))
+    ax[0].xaxis.set_major_locator(ticker.MultipleLocator(200))
+    ax[0].xaxis.set_minor_locator(ticker.MultipleLocator(100))
 
-    ax[1].set_xticks([1*1000, 400*1000, 800*1000, 1200*1000])
-    ax[1].xaxis.set_minor_locator(ticker.MultipleLocator(200*1000))
-    ax[1].set_xticklabels(["1k", "400k", "800k", "1.2M"])
+    ax[1].xaxis.set_major_locator(ticker.MultipleLocator(2*1000))
+    ax[1].xaxis.set_minor_locator(ticker.MultipleLocator(1000))
+
+    ax[2].set_xticks([10*1000, 400*1000, 800*1000, 1200*1000])
+    ax[2].xaxis.set_minor_locator(ticker.MultipleLocator(200*1000))
+    ax[2].set_xticklabels(["10k", "400k", "800k", "1.2M"])
     
     # ax.xaxis.set_major_formatter(lambda x, pos: round(x/(1000)))
     # ax.xaxis.set_major_locator(ticker.MultipleLocator(200*1000))
@@ -218,12 +249,12 @@ def plotLatencyThroughput(fileListA, fileListB, labelListA, labelListB):
     # ax.xaxis.set_minor_locator(ticker.LogLocator(base=10, numticks=10)) #, subs=[x/10 for x in range(1,10)]))
 
     ### Y axis
-    ax[0].yaxis.set_major_locator(ticker.MultipleLocator(10*1000))
-    ax[0].yaxis.set_minor_locator(ticker.MultipleLocator(5*1000))
+    ax[0].yaxis.set_major_locator(ticker.MultipleLocator(8*1000))
+    ax[0].yaxis.set_minor_locator(ticker.MultipleLocator(4*1000))
     # Latency ms -> s
     ax[0].yaxis.set_major_formatter(ticker.FuncFormatter(lambda x, pos: "%.0f" % (x/1000)))
 
-    fig.legend(**utils.FORMAT_LEGEND, ncol=3, columnspacing=1, loc='upper center', bbox_to_anchor=(0.47, 1.15))
+    fig.legend(**utils.FORMAT_LEGEND, ncol=4, columnspacing=0.8, loc='upper center', bbox_to_anchor=(0.47, 1.15))
 
     utils.saveFig("latency-throughput.pdf")
 
@@ -231,56 +262,102 @@ def plotLatencyThroughput(fileListA, fileListB, labelListA, labelListB):
 
 
 
-def plotThroughputScalability(fileList, labelList):
-    fig, ax = plt.subplots(1, 1, **utils.FIG_SIZE_ONE_COL)
-    utils.commonFigFormat(ax)
+def plotThroughputScalability(fileListA, fileListB, fileListC, labelListA, labelListB, labelListC):
+    # fig, ax = plt.subplots(1, 1, **utils.FIG_SIZE_ONE_COL)
+    fig, ax = plt.subplots(3, 1, **utils.FIG_SIZE_ONE_COL_TALL, sharex=True, squeeze=True)
 
+    utils.commonFigFormat(ax[0])
+    utils.commonFigFormat(ax[1])
+    utils.commonFigFormat(ax[2])
+
+    # Remove left border on right part
+    # ax[0].spines['bottom'].set_visible(False)
+    # ax[1].spines['bottom'].set_visible(False)
+
+    # Add break clips on bottom axis
+    # utils.addBreakClipsY(ax[0], ax[1])
+    # utils.addBreakClipsY(ax[1], ax[2])
 
     handles = []
-    for i, file in enumerate(fileList):
+    # Populate top plot
+    for i, file in enumerate(fileListA):
         csv = pd.read_csv(file) #, index_col=0)
-
         # print(csv)
         # x = csv["replicas"]
         x = csv["index"]
         y = csv["tx avg"]
         yerr = csv["tx std"]
-        handles.append(ax.errorbar(x, y,
+        handles.append(ax[0].errorbar(x, y,
             # yerr=[yerrmin, yerrmax],
             yerr=yerr,
-            label=labelList[i],
-            # errorevery=markPeriod,
-            # markevery=markPeriod,
-            # rasterized=True,
+            label=labelListA[i],
             markerfacecolor="none",
-            **LINE_FORMAT[labelList[i]]
+            **LINE_FORMAT[labelListA[i]]
             ))
 
-    ax.set_xlabel("#validators & #brokers")
-    ax.set_ylabel("Throughput [tx/s]")
+    # Populate middle plot
+    for i, file in enumerate(fileListB):
+        csv = pd.read_csv(file) #, index_col=0)
+        x = csv["index"]
+        y = csv["tx avg"]
+        yerr = csv["tx std"]
+        handles.append(ax[1].errorbar(x, y,
+            # yerr=[yerrmin, yerrmax],
+            yerr=yerr,
+            label=labelListB[i],
+            markerfacecolor="none",
+            **LINE_FORMAT[labelListB[i]]
+            ))
 
-    ax.set_xlim(2.5,5.5)
-    ax.set_xticks([3, 4, 5])
-    ax.set_xticklabels([16, 32, 64])
+    # Populate bottom plot
+    for i, file in enumerate(fileListC):
+        csv = pd.read_csv(file) #, index_col=0)
+        x = csv["index"]
+        y = csv["tx avg"]
+        yerr = csv["tx std"]
+        handles.append(ax[2].errorbar(x, y,
+            # yerr=[yerrmin, yerrmax],
+            yerr=yerr,
+            label=labelListC[i],
+            markerfacecolor="none",
+            **LINE_FORMAT[labelListC[i]]
+            ))
+
+    ax[2].set_xlabel("#validators & #brokers")
+    ax[1].set_ylabel("Throughput [tx/s]")
+
+    ax[2].set_xlim(2.7,5.3)
+    ax[2].set_xticks([3, 4, 5])
+    ax[2].set_xticklabels([16, 32, 64])
+
     ### For collocated curve
     # ax.set_xlim(0.5,5.5)
     # ax.set_xticks([1, 2, 3, 4, 5])
     # ax.set_xticklabels([4, 7, 16, 32, 64])
-    
 
-    # ax.set_yscale('log')
+    ### Y axis
+    ax[0].set_ylim(1000*1000, 1200*1000)
+    # ax[0].yaxis.set_minor_locator(ticker.MultipleLocator(100*1000))
+    # ax[0].yaxis.set_minor_formatter(ticker.FuncFormatter(lambda x, pos: "%.0f" % (x/1000)))
+    ax[0].set_yticks([1000*1000, 1100*1000, 1200*1000])
+    ax[0].set_yticklabels(["1M", "1.1M", "1.2M"])
+
+    ax[1].set_ylim(400*1000, 550*1000)
+    # ax[0].yaxis.set_minor_locator(ticker.MultipleLocator(100*1000))
+    # ax[0].yaxis.set_minor_formatter(ticker.FuncFormatter(lambda x, pos: "%.0f" % (x/1000)))
+    ax[1].set_yticks([400*1000, 450*1000, 500*1000])
+    ax[1].set_yticklabels(["400k", "450k", "500k"])
+
+    ax[2].set_ylim(0*1000, 150*1000)
+    # ax[2].yaxis.set_minor_locator(ticker.MultipleLocator(25*1000))
+    # ax[2].yaxis.set_minor_formatter(ticker.FuncFormatter(lambda x, pos: "%.0f" % (x/1000)))
+    ax[2].set_yticks([0*1000, 50*1000, 100*1000])
+    ax[2].set_yticklabels(["0", "50k", "100k"])
 
 
-    # ax.yaxis.set_major_locator(ticker.MultipleLocator(200*1000))
-    ax.yaxis.set_minor_locator(ticker.MultipleLocator(100*1000))
-    ax.yaxis.set_major_formatter(ticker.FuncFormatter(lambda x, pos: "%.0f" % (x/1000)))
 
-    ax.set_yticks([0, 200*1000, 400*1000, 600*1000, 800*1000, 1000*1000, 1200*1000])
-    ax.set_yticklabels(["0", "200k", "400k", "600k", "800k", "1M", "1.2M"])
-
-
-    ax.legend(**utils.FORMAT_LEGEND, handles=handles[0:3], ncol=3, 
-        bbox_to_anchor=(0.42, 1.2), loc='center',
+    fig.legend(**utils.FORMAT_LEGEND, handles=handles[0:4], ncol=4, columnspacing=1,
+        bbox_to_anchor=(0.45, 1.03), loc='center',
         # borderaxespad=1, columnspacing=0.5, labelspacing=0.1
         )
 
@@ -383,13 +460,14 @@ def plotProcessingTimes(file):
 if __name__ == "__main__":
     utils.init()
 
-    ### Latency throughput plot
-    labelsA = [ "Algorand", "Quorum"]
-    labelsB = [ "Carbon" ] #, "HotStuff" ]
-    latencyThroughputFilesA = [ utils.DIR_STATS + "/algorand.csv", utils.DIR_STATS + "/quorum.csv" ] #, "data/hotstuff.csv"]
-    latencyThroughputFilesB = [ utils.DIR_STATS + "/carbon_2105_1run.csv" ] #, utils.DIR_STATS + "/hotstuff.csv"]
-    # latencyThroughputFiles = [ utils.DIR_STATS + "/carbon_2105_1run.csv" , utils.DIR_STATS + "/algorand.csv", utils.DIR_STATS + "/quorum.csv"]
-    plotLatencyThroughput(latencyThroughputFilesA, latencyThroughputFilesB, labelsA, labelsB)
+    ### Latency throughput plot (comma)
+    labelsA = [ "Algorand", "Quorum" ]
+    labelsB = [ "FastPay" ]
+    labelsC = [ "Carbon" ] #, "HotStuff" ]
+    latencyThroughputFilesA = [ utils.DIR_STATS + "/algorand.csv", utils.DIR_STATS + "/quorum.csv" ]
+    latencyThroughputFilesB = [ utils.DIR_STATS + "/comma-fastpay.csv" ]
+    latencyThroughputFilesC = [ utils.DIR_STATS + "/carbon_2105_1run.csv" ] #, utils.DIR_STATS + "/hotstuff.csv"]
+    plotLatencyThroughput(latencyThroughputFilesA, latencyThroughputFilesB, latencyThroughputFilesC, labelsA, labelsB, labelsC)
 
     ### NSDI23: Throughput when varying number of validators + collocated curve
     # labels = [ "All", "No-Agg", "No-Buckets" , "Collocated"]
@@ -397,10 +475,14 @@ if __name__ == "__main__":
     # plotThroughputScalability(latencyThroughputFiles, labels)
 
     ### FC23 and after: Throughput when varying number of validators
-    labels = [ "All", "No-Agg", "No-Buckets"]
-    latencyThroughputFiles = [ utils.DIR_STATS + "/carbon_replicas.csv", utils.DIR_STATS + "/carbon_replicas_no_bls.csv", utils.DIR_STATS + "/carbon_replicas_no_bucket_no_bls.csv"]
-    plotThroughputScalability(latencyThroughputFiles, labels)
+    labelsA = [ "All" ]
+    labelsB = [ "No-Agg" ]
+    labelsC = [ "No-Buckets", "FastPay" ]
+    latencyThroughputFilesA = [ utils.DIR_STATS + "/carbon_replicas.csv" ]
+    latencyThroughputFilesB = [ utils.DIR_STATS + "/carbon_replicas_no_bls.csv" ]
+    latencyThroughputFilesC = [ utils.DIR_STATS + "/carbon_replicas_no_bucket_no_bls.csv", utils.DIR_STATS + "/fastpay_replicas.csv"]
+    plotThroughputScalability(latencyThroughputFilesA, latencyThroughputFilesB, latencyThroughputFilesC, labelsA, labelsB, labelsC)
 
     ### Batch processing time barplot
     processingTimesFile = utils.DIR_STATS + "/carbon_processing_times.csv"
-    plotProcessingTimes(processingTimesFile)
+    # plotProcessingTimes(processingTimesFile)
