@@ -256,7 +256,7 @@ def plotLatencyThroughput(fileListA, fileListB, fileListC, labelListA, labelList
 
     fig.legend(**utils.FORMAT_LEGEND, ncol=4, columnspacing=0.8, loc='upper center', bbox_to_anchor=(0.47, 1.15))
 
-    utils.saveFig("latency-throughput.pdf")
+    utils.saveFig("latency-throughput")
 
 
 
@@ -371,7 +371,7 @@ def plotThroughputScalability(fileListA, fileListB, fileListC, labelListA, label
     #     bbox_to_anchor=(0.219, 0.485), loc='center',
     #     )
 
-    utils.saveFig("throughput-replicas.pdf")
+    utils.saveFig("throughput-replicas")
 
 
 
@@ -447,7 +447,7 @@ def plotProcessingTimes(file):
         **utils.FORMAT_LEGEND, ncol=2, loc='center', bbox_to_anchor=(0.28, 1.6))
 
 
-    utils.saveFig("processing-times.pdf")
+    utils.saveFig("processing-times")
 
 
 
@@ -485,4 +485,4 @@ if __name__ == "__main__":
 
     ### Batch processing time barplot
     processingTimesFile = utils.DIR_STATS + "/carbon_processing_times.csv"
-    # plotProcessingTimes(processingTimesFile)
+    plotProcessingTimes(processingTimesFile)
